@@ -321,8 +321,8 @@ const NODES = [
     tag:{ fr:"09 — Conclusion", en:"09 — Closing statement" },
     h:{ fr:"Comprendre d'abord, puis explorer", en:"Understand first, then explore" },
     big:true,
-    p:{ fr:"Les designers graphiques collectent des références à travers de nombreux outils, mais les relier et y revenir reste souvent difficile. Ma recherche part de ce problème et examine les approches contemporaines de gestion personnelle des connaissances comme réponses possibles. Elle vérifie ensuite comment elles s'accordent avec le travail réel des designers graphiques. À travers des entretiens et un petit prototype, j'explorerai quand les liens suggérés par l'IA sont utiles, et comment les designers peuvent les questionner, les modifier ou les rejeter tout en développant leurs propres idées. L'IA reste une composante possible, dont le rôle et l'utilité restent à tester.",
-        en:"Graphic designers collect references across many tools, yet connecting and revisiting them often remains difficult. My research starts from this problem and examines contemporary personal knowledge-management approaches as possible responses. It then tests how well they fit graphic designers' actual work. Through interviews and a small prototype, I will explore when AI-suggested connections are useful, and how designers can question, modify or reject them while developing their own ideas. AI remains a possible component whose role and usefulness are still to be tested." } },
+    p:{ fr:"Je veux comprendre comment les références collectées s’intègrent à la pensée d’un designer et comment leur sens se développe à l’usage.\nLes résultats guideront la conception et l’évaluation d’un système de connaissances personnel adapté aux pratiques des designers graphiques.\nL’IA pourra y contribuer, selon la manière dont elle soutient leur interprétation et leur initiative.\nMon but est d’aider les designers à faire vivre leurs références dans la durée, en les gardant reliées aux interprétations, aux questions et aux projets qui leur donnent de la valeur.",
+        en:"I want to understand how collected references become part of a designer’s thinking and how their meaning develops through use.\nThe findings will guide the design and evaluation of a personal knowledge system adapted to graphic designers’ practices.\nAI may contribute, depending on how it supports their interpretation and initiative.\nMy aim is to help designers carry forward their references, keeping them connected to the interpretations, questions and projects that give them value." } },
 ];
 /* tour order (the thread) */
 const TOUR = ["title","question","secondbrain","forte",
@@ -403,7 +403,7 @@ function renderNodes(){
       if(n.cite) h+=`<blockquote class="cite">“${esc(L(n.cite.q))}”<span>— ${esc(L(n.cite.by))}</span></blockquote>`;
       if(n.own) h+=`<p class="own"><b>${esc(U('own'))}</b>${t(n.own)}</p>`;
       if(n.one) h+=`<p class="one">${t(n.one)}</p>`;
-      if(n.p) h+=`<p${n.big?' class="big"':''}>${t(n.p)}</p>`;
+      if(n.p) h+=L(n.p).split('\n').map(s=>`<p${n.big?' class="big"':''}>${t(s)}</p>`).join('');
       if(n.shots) h+=`<div class="shots">${n.shots.map(s=>`<div>${fig(s)}<small>${esc(s.cap)}</small></div>`).join('')}</div>`;
       if(n.list) h+=`<ul>${n.list.map(x=>`<li>${t(x)}</li>`).join('')}</ul>`;
       if(n.lanes){
