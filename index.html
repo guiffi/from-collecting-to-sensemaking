@@ -448,7 +448,8 @@ renderNodes();renderUI();
 const box=id=>{const e=byId[id].el;return{x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight,cx:e.offsetLeft+e.offsetWidth/2,cy:e.offsetTop+e.offsetHeight/2}};
 function orth(a,b){ // chemin orthogonal type « schéma »
   const A=box(a),B=box(b);
-  if(Math.abs(B.cx-A.cx)>Math.abs(B.cy-A.cy)){const mx=(A.cx+B.cx)/2;return `M${A.cx} ${A.cy}H${mx}V${B.cy}H${B.cx}`}
+  const down=a==='issue'&&b==='tools'; // descend d'abord, pour passer sous Schön et au-dessus des outils
+  if(!down&&Math.abs(B.cx-A.cx)>Math.abs(B.cy-A.cy)){const mx=(A.cx+B.cx)/2;return `M${A.cx} ${A.cy}H${mx}V${B.cy}H${B.cx}`}
   const my=(A.cy+B.cy)/2;return `M${A.cx} ${A.cy}V${my}H${B.cx}V${B.cy}`;
 }
 function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
